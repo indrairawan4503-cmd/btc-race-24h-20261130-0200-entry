@@ -62,12 +62,8 @@ def _size_frac():
     atr = _atr_bps()
     if atr <= 0:
         return 1.0
-    frac = SIZE_ATR_TARGET_BPS / atr
-    if frac > 1.0:
-        frac = 1.0
-    if frac < MIN_SIZE_FRAC:
-        frac = MIN_SIZE_FRAC
-    return frac
+    # Size so a 1x ATR move roughly covers the round-trip cost.
+    return max(MIN_SIZE_FRAC, min(1.0, SIZE_ATR_TARGET_BPS / atr))
 
 
 def on_batch(state, batch):
